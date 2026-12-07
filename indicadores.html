@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel de Indicadores Mensais e Cadastro de Participantes — Roda Comunitária.">
+  <title>Painel de Indicadores e Cadastro — Roda Comunitária</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para indicadores e cadastro</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-kicker">Área do Educador • Mestre Gustavinho</span>
+        <h1 class="brand-title">Indicadores e Cadastro</h1>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu administrativo">
+        <a href="chamada.html" class="nav-btn">Chamada do Dia</a>
+        <button type="button" id="btn-sair" class="nav-btn nav-btn--logout">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container main-content">
+    <!-- Seção de Indicadores Mensais -->
+    <section class="panel-section" aria-labelledby="titulo-indicadores">
+      <div class="section-header-row">
+        <h2 id="titulo-indicadores" class="section-title">Indicadores Mensais</h2>
+        <p class="section-subtitle">Consolidação automática das taxas de assiduidade por faixa etária.</p>
+      </div>
+
+      <form id="form-filtro" class="filter-bar" novalidate>
+        <div class="filter-field">
+          <label for="filtro-mes" class="field-label">Mês e ano de referência</label>
+          <input type="month" id="filtro-mes" name="filtro-mes" class="form-input" value="2026-12">
+        </div>
+        <button type="submit" id="btn-filtrar" class="primary-btn">Filtrar</button>
+      </form>
+
+      <p id="periodo-ativo" class="period-caption" aria-live="polite">
+        Exibindo dados de: <strong>Dezembro/2026</strong>
+      </p>
+
+      <div class="metrics-grid">
+        <article class="metric-card metric-card--total" aria-label="Total de alunos ativos">
+          <span class="metric-label">Alunos ativos</span>
+          <strong id="total-ativos" class="metric-value">42</strong>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-label">Crianças</span>
+          <strong id="taxa-criancas" class="metric-value">88%</strong>
+          <span class="metric-sub">Assiduidade mensal</span>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-label">Jovens</span>
+          <strong id="taxa-jovens" class="metric-value">79%</strong>
+          <span class="metric-sub">Assiduidade mensal</span>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-label">Adultos</span>
+          <strong id="taxa-adultos" class="metric-value">84%</strong>
+          <span class="metric-sub">Assiduidade mensal</span>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-label">Idosos</span>
+          <strong id="taxa-idosos" class="metric-value">92%</strong>
+          <span class="metric-sub">Assiduidade mensal</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Seção de Cadastro de Participante -->
+    <section class="panel-section" aria-labelledby="titulo-cadastro">
+      <div class="section-header-row">
+        <h2 id="titulo-cadastro" class="section-title">Cadastro de Participante</h2>
+        <p class="section-subtitle">Inclua ou atualize os dados do praticante com contato de emergência.</p>
+      </div>
+
+      <form id="form-cadastro" class="cadastro-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nome-completo" class="field-label">Nome completo *</label>
+            <input
+              type="text"
+              id="nome-completo"
+              name="nome-completo"
+              class="form-input"
+              placeholder="Ex.: Mariana Oliveira"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="faixa-etaria" class="field-label">Faixa etária *</label>
+            <select id="faixa-etaria" name="faixa-etaria" class="form-input" required>
+              <option value="">Selecione a faixa etária</option>
+              <option value="Criança">Criança</option>
+              <option value="Jovem">Jovem</option>
+              <option value="Adulto">Adulto</option>
+              <option value="Idoso">Idoso</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="telefone-emergencia" class="field-label">Telefone de emergência (com DDD) *</label>
+            <input
+              type="tel"
+              id="telefone-emergencia"
+              name="telefone-emergencia"
+              class="form-input"
+              placeholder="(22) 99100-1122"
+              autocomplete="tel"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="restricao-saude" class="field-label">Restrição de saúde</label>
+            <input
+              type="text"
+              id="restricao-saude"
+              name="restricao-saude"
+              class="form-input"
+              placeholder="Opcional (ex.: Asma leve)"
+            >
+          </div>
+        </div>
+
+        <div id="alerta-validacao" class="validation-alert validation-alert--error" role="alert" aria-live="assertive">
+          <span class="validation-icon" aria-hidden="true">⚠</span>
+          <span id="alerta-texto">Informe o telefone de emergência com DDD antes de salvar.</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="btn-salvar" class="primary-btn">Salvar Participante</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Dados consolidados para acompanhamento comunitário e prestação de contas.</p>
+    </div>
+  </footer>
+
+  <script src="indicadores.js"></script>
+</body>
+</html>

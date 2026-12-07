@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chamada Digital do Dia — registro ágil de presença diária, alertas médicos e contatos de emergência.">
+  <title>Chamada Digital do Dia — Roda Comunitária</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para a lista de chamada</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-kicker">Área do Educador • Mestre Gustavinho</span>
+        <h1 class="brand-title">Chamada Digital do Dia</h1>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu administrativo">
+        <a href="indicadores.html" class="nav-btn">Indicadores e Cadastro</a>
+        <button type="button" id="btn-sair" class="nav-btn nav-btn--logout">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container main-content">
+    <!-- Painel de controle: Data, Contador e Status de Conexão -->
+    <section class="attendance-toolbar" aria-label="Controles da chamada">
+      <div class="toolbar-row">
+        <div class="date-field">
+          <label for="data-aula" class="field-label">Data da aula</label>
+          <input type="date" id="data-aula" name="data-aula" class="date-input" value="2026-12-07">
+        </div>
+
+        <div class="counter-box" aria-live="polite">
+          <span class="counter-label">Presentes</span>
+          <strong id="contador-presentes" class="counter-value">2/3</strong>
+        </div>
+      </div>
+
+      <div id="status-bar" class="sync-bar sync-bar--online" role="status" aria-live="polite">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="status-texto">Online — Sincronizado</span>
+      </div>
+    </section>
+
+    <section class="attendance-section" aria-labelledby="titulo-lista-alunos">
+      <div class="section-header-row">
+        <h2 id="titulo-lista-alunos" class="section-title">Participantes Ativos</h2>
+        <p class="section-subtitle">Toque no cartão do aluno para marcar ou desmarcar a presença.</p>
+      </div>
+
+      <div id="lista-alunos" class="student-list" role="list">
+        <!-- Renderizado via chamada.js com fallback inicial visível -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Registro sem duplicidade por data e participante.</p>
+    </div>
+  </footer>
+
+  <script src="chamada.js"></script>
+</body>
+</html>
