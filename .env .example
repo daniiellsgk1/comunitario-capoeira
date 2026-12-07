@@ -1,0 +1,4 @@
+FLASK_APP=app.py
+FLASK_ENV=production
+SECRET_KEY=gere-uma-chave-secreta-forte-aqui
+DATABASE_URL=postgresql://usuario:senha@host:5432/nome_do_banco
