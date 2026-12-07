@@ -1,0 +1,30 @@
+[33mcommit d7ec8ffcc2b8216ea213b5adfaa6ba12aad76342[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Daniel <18i30stream@gmail.com>
+Date:   Mon Dec 7 17:41:59 2026 -0300
+
+    Adicionando o seed_piloto.py
+
+[33mcommit b243e6208796792ab028737def33fd80014f27db[m
+Author: Daniel <18i30stream@gmail.com>
+Date:   Mon Dec 7 17:40:14 2026 -0300
+
+    Adicionando o '.env .example'
+
+[33mcommit 9a2b6793723808e56b32fb489debde1cab06d712[m
+Merge: 4890bb4 cf024b9
+Author: Daniel <18i30stream@gmail.com>
+Date:   Mon Dec 7 17:30:41 2026 -0300
+
+    Merge branch 'main' of https://github.com/daniiellsgk1/comunitario-capoeira
+
+[33mcommit 4890bb456b316b0f220faa235aed1678813186e9[m
+Author: Daniel <18i30stream@gmail.com>
+Date:   Mon Dec 7 17:26:47 2026 -0300
+
+    Primeiro commit
+
+[33mcommit cf024b94ba890c9502f1212cb40d3906dc0b64b3[m
+Author: Daniel da Silva Andrade Moreira <daniiellsgk1@gmail.com>
+Date:   Mon Dec 7 17:22:52 2026 -0300
+
+    Initial commit
